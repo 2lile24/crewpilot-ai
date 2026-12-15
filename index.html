@@ -8,67 +8,81 @@
 
 <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 
 <title>CrewPilot AI</title>
 
 <style>
 
-:root{--bg:#0b1020;--panel:#141c30;--panel2:#1b2740;--blue:#4d8dff;--text:#f4f7ff;--muted:#9ba9c2}
+:root{--bg:#0b1020;--panel:#141c30;--blue:#4d8dff;--text:#f4f7ff;--muted:#9ba9c2}
 
 *{box-sizing:border-box}
 
 body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
 
-header{padding:19px 17px;background:#10182b;border-bottom:1px solid #26334d;position:sticky;top:0;z-index:5}
+header{padding:18px;background:#10182b;border-bottom:1px solid #26334d;position:sticky;top:0;z-index:5}
 
-.brand{font-size:23px;font-weight:800}.brand span{color:var(--blue)}
+.brand{font-size:24px;font-weight:800}.brand span{color:var(--blue)}
 
 .sub,.muted{color:var(--muted);font-size:13px}
 
-main{padding:17px;padding-bottom:95px;max-width:850px;margin:auto}
+main{padding:16px;padding-bottom:100px;max-width:850px;margin:auto}
 
-h2{font-size:22px;margin:8px 0 5px}
+h2{font-size:22px}
 
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:17px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
 
-.card{background:var(--panel);border:1px solid #26334d;border-radius:15px;padding:16px}
+.card{background:var(--panel);border:1px solid #26334d;border-radius:14px;padding:15px;margin-bottom:12px}
 
-.stat{font-size:25px;font-weight:800;margin-top:9px}
+.stat{font-size:25px;font-weight:bold;margin-top:8px}
 
 .statlabel{font-size:12px;color:var(--muted)}
 
 .section{display:none}.section.active{display:block}
 
-button{border:0;border-radius:10px;background:var(--blue);color:white;padding:12px 15px;font-weight:700;font-size:14px;cursor:pointer}
-
-button.secondary{background:var(--panel2);border:1px solid #354563}
-
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-
-input,select{width:100%;padding:13px;margin:7px 0 12px;background:#0d1527;border:1px solid #354563;border-radius:9px;color:white;font-size:15px}
+input,select,textarea{width:100%;padding:13px;margin:7px 0 13px;background:#0d1527;border:1px solid #354563;border-radius:9px;color:white;font-size:15px}
 
 label{font-size:12px;color:var(--muted)}
 
-.item{padding:14px 0;border-bottom:1px solid #293650}
+button{border:0;border-radius:9px;background:var(--blue);color:white;padding:12px 14px;font-weight:bold;cursor:pointer;margin:3px}
+
+.secondary{background:#263650}
+
+.danger{background:#753444}
+
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+
+.item{padding:13px 0;border-bottom:1px solid #293650}
 
 .item strong{display:block;margin-bottom:5px}
 
-.tag{font-size:11px;background:#20385e;color:#9ec2ff;padding:5px 8px;border-radius:20px}
+.tag{font-size:11px;background:#20385e;color:#a9caff;padding:5px 8px;border-radius:20px}
 
-form{margin-top:15px}
+.welcome{background:linear-gradient(120deg,#183c77,#172541);padding:20px;border-radius:15px;margin-top:12px}
 
 .small{font-size:12px;color:var(--muted)}
 
-.welcome{background:linear-gradient(120deg,#183c77,#172541);border-radius:16px;padding:20px;margin-top:14px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#10182b;border-top:1px solid #26334d;display:flex;overflow-x:auto;z-index:10;padding:7px 2px}
 
-nav{position:fixed;bottom:0;left:0;right:0;background:#10182b;border-top:1px solid #26334d;display:flex;overflow-x:auto;z-index:10;padding:8px 3px}
+nav button{background:transparent;color:var(--muted);font-size:11px;min-width:68px;padding:8px}
 
-nav button{background:transparent;color:var(--muted);font-size:11px;padding:9px 12px;min-width:65px}
+nav button.active{color:#8db8ff;background:#1b2c4c}
 
-nav button.active{color:#78aaff;background:#1b2c4c}
+nav span{display:block;font-size:18px;margin-bottom:4px}
 
-nav span{display:block;font-size:19px;margin-bottom:4px}
+.wide{width:100%}
+
+@media print{
+
+ header,nav,.no-print{display:none!important}
+
+ body{background:white;color:black}
+
+ .card{background:white;color:black;border:1px solid #ccc}
+
+ .muted,.small{color:#555}
+
+}
 
 </style>
 
@@ -90,17 +104,17 @@ nav span{display:block;font-size:19px;margin-bottom:4px}
 
 <div class="welcome">
 
-<div class="small">YOUR BUSINESS COMMAND CENTER</div>
+<div class="small">BUSINESS COMMAND CENTER</div>
 
 <h2>Welcome to CrewPilot.</h2>
 
-<div class="muted">Keep your jobs, customers, and money organized in one place.</div>
+<p class="muted">Run your contracting business from one place.</p>
 
 </div>
 
 <div class="grid">
 
-<div class="card"><div class="statlabel">Total revenue</div><div class="stat" id="revenue">$0</div></div>
+<div class="card"><div class="statlabel">Revenue</div><div class="stat" id="revenue">$0</div></div>
 
 <div class="card"><div class="statlabel">Active jobs</div><div class="stat" id="jobcount">0</div></div>
 
@@ -108,21 +122,25 @@ nav span{display:block;font-size:19px;margin-bottom:4px}
 
 <div class="card"><div class="statlabel">Expenses</div><div class="stat" id="expenseTotal">$0</div></div>
 
+<div class="card"><div class="statlabel">Unpaid invoices</div><div class="stat" id="unpaidTotal">$0</div></div>
+
+<div class="card"><div class="statlabel">Estimates created</div><div class="stat" id="estimateCount">0</div></div>
+
 </div>
 
 <h2>Quick actions</h2>
 
 <div class="actions">
 
-<button onclick="show('jobs')">+ Add a job</button>
+<button onclick="show('jobs')">+ New job</button>
 
-<button class="secondary" onclick="show('customers')">+ Add customer</button>
+<button onclick="show('estimates')">+ Estimate</button>
 
-<button class="secondary" onclick="show('expenses')">+ Add expense</button>
+<button onclick="show('invoices')">+ Invoice</button>
 
 </div>
 
-<div class="card"><strong>Recent jobs</strong><div id="recentJobs" class="muted" style="margin-top:12px">No jobs added yet.</div></div>
+<div class="card"><strong>Recent jobs</strong><div id="recentJobs" class="muted">No jobs yet.</div></div>
 
 </section>
 
@@ -130,19 +148,21 @@ nav span{display:block;font-size:19px;margin-bottom:4px}
 
 <h2>Jobs & Projects</h2>
 
-<p class="muted">Track every job from start to finish.</p>
+<p class="muted">Keep track of your scheduled work.</p>
 
 <form id="jobForm">
 
-<label>Job name</label><input id="jobName" required placeholder="Driveway pressure washing">
+<label>Job name</label><input id="jobName" required placeholder="Pressure washing">
 
 <label>Customer</label><input id="jobCustomer" placeholder="Customer name">
 
-<label>Job price ($)</label><input id="jobPrice" type="number" min="0" placeholder="250">
+<label>Price ($)</label><input id="jobPrice" type="number" min="0" placeholder="250">
 
 <label>Scheduled date</label><input id="jobDate" type="date">
 
-<label>Status</label><select id="jobStatus"><option>Scheduled</option><option>In progress</option><option>Completed</option></select>
+<label>Status</label>
+
+<select id="jobStatus"><option>Scheduled</option><option>In progress</option><option>Completed</option></select>
 
 <button type="submit">Save job</button>
 
@@ -156,7 +176,7 @@ nav span{display:block;font-size:19px;margin-bottom:4px}
 
 <h2>Customers</h2>
 
-<p class="muted">Keep customer contact information organized.</p>
+<p class="muted">Manage your customer information.</p>
 
 <form id="customerForm">
 
@@ -174,17 +194,73 @@ nav span{display:block;font-size:19px;margin-bottom:4px}
 
 </section>
 
+<section id="estimates" class="section">
+
+<h2>Estimates & Quotes</h2>
+
+<p class="muted">Create professional quotes for customers.</p>
+
+<form id="estimateForm">
+
+<label>Customer name</label><input id="estCustomer" required placeholder="Customer name">
+
+<label>Customer phone</label><input id="estPhone" placeholder="Phone number">
+
+<label>Job description</label><textarea id="estDescription" required placeholder="Describe the work to be completed"></textarea>
+
+<label>Labor ($)</label><input id="estLabor" type="number" min="0" step=".01" value="0">
+
+<label>Materials ($)</label><input id="estMaterials" type="number" min="0" step=".01" value="0">
+
+<label>Additional charges ($)</label><input id="estOther" type="number" min="0" step=".01" value="0">
+
+<label>Estimate valid until</label><input id="estExpiry" type="date">
+
+<button type="submit">Create estimate</button>
+
+</form>
+
+<div class="card"><strong>Saved estimates</strong><div id="estimateList"></div></div>
+
+</section>
+
+<section id="invoices" class="section">
+
+<h2>Invoices</h2>
+
+<p class="muted">Create invoices and track payments.</p>
+
+<form id="invoiceForm">
+
+<label>Customer name</label><input id="invCustomer" required placeholder="Customer name">
+
+<label>Customer phone</label><input id="invPhone" placeholder="Phone number">
+
+<label>Job description</label><textarea id="invDescription" required placeholder="Work completed"></textarea>
+
+<label>Invoice amount ($)</label><input id="invAmount" type="number" min="0" step=".01" required placeholder="500">
+
+<label>Due date</label><input id="invDue" type="date">
+
+<button type="submit">Create invoice</button>
+
+</form>
+
+<div class="card"><strong>Invoice history</strong><div id="invoiceList"></div></div>
+
+</section>
+
 <section id="expenses" class="section">
 
 <h2>Expenses</h2>
 
-<p class="muted">Keep track of business spending.</p>
+<p class="muted">Track business spending.</p>
 
 <form id="expenseForm">
 
 <label>Expense description</label><input id="expenseName" required placeholder="Fuel, supplies, equipment">
 
-<label>Amount ($)</label><input id="expenseAmount" type="number" min="0" step="0.01" required placeholder="50">
+<label>Amount ($)</label><input id="expenseAmount" type="number" min="0" step=".01" required placeholder="50">
 
 <label>Date</label><input id="expenseDate" type="date">
 
@@ -210,7 +286,15 @@ nav span{display:block;font-size:19px;margin-bottom:4px}
 
 </div>
 
-<div class="card"><div class="statlabel">Revenue minus expenses</div><div class="stat" id="profit">$0</div><p class="small">Basic estimate, not an accounting or tax statement.</p></div>
+<div class="card">
+
+<div class="statlabel">Estimated profit</div>
+
+<div class="stat" id="profit">$0</div>
+
+<p class="small">Basic estimate, not an accounting or tax statement.</p>
+
+</div>
 
 </section>
 
@@ -218,7 +302,7 @@ nav span{display:block;font-size:19px;margin-bottom:4px}
 
 <h2>CrewPilot AI Assistant</h2>
 
-<p class="muted">Your built-in business helper.</p>
+<p class="muted">Business tips and guidance.</p>
 
 <div class="card">
 
@@ -236,7 +320,7 @@ nav span{display:block;font-size:19px;margin-bottom:4px}
 
 <div id="aiAnswer" class="item">Your business assistant is ready.</div>
 
-<p class="small">These are built-in tips. A live AI connection will require an additional service.</p>
+<p class="small">These are built-in tips. A live AI connection requires an additional service.</p>
 
 </div>
 
@@ -256,17 +340,17 @@ nav span{display:block;font-size:19px;margin-bottom:4px}
 
 </div>
 
-<h2 style="margin-top:25px">CrewPilot Plans</h2>
+<h2>Subscription Plans</h2>
 
-<div class="card item"><strong>Starter — $29/month</strong><p class="muted">For independent contractors.</p></div>
+<div class="card"><strong>Starter — $29/month</strong><p class="muted">For independent contractors.</p></div>
 
-<div class="card item"><strong>Professional — $79/month</strong><p class="muted">For growing contractors.</p></div>
+<div class="card"><strong>Professional — $79/month</strong><p class="muted">For growing contractors.</p></div>
 
-<div class="card item"><strong>Business — $149/month</strong><p class="muted">For teams and expanding businesses.</p></div>
+<div class="card"><strong>Business — $149/month</strong><p class="muted">For teams and expanding businesses.</p></div>
 
-<div class="card item"><strong>Enterprise — Custom pricing</strong><p class="muted">For larger contracting operations.</p></div>
+<div class="card"><strong>Enterprise — Custom pricing</strong><p class="muted">For larger contracting operations.</p></div>
 
-<p class="small">These are proposed prices. Subscriptions and payments are not connected yet.</p>
+<p class="small">These are proposed prices. Subscription payments are not connected yet.</p>
 
 </section>
 
@@ -280,6 +364,10 @@ nav span{display:block;font-size:19px;margin-bottom:4px}
 
 <button data-page="customers" onclick="show('customers')"><span>👥</span>Customers</button>
 
+<button data-page="estimates" onclick="show('estimates')"><span>📄</span>Quotes</button>
+
+<button data-page="invoices" onclick="show('invoices')"><span>💵</span>Invoices</button>
+
 <button data-page="expenses" onclick="show('expenses')"><span>💳</span>Expenses</button>
 
 <button data-page="reports" onclick="show('reports')"><span>📊</span>Reports</button>
@@ -291,6 +379,8 @@ nav span{display:block;font-size:19px;margin-bottom:4px}
 </nav>
 
 <script>
+
+const $=id=>document.getElementById(id);
 
 const getData=key=>JSON.parse(localStorage.getItem('cp_'+key)||'[]');
 
@@ -304,7 +394,7 @@ function show(page){
 
 document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));
 
-document.getElementById(page).classList.add('active');
+$(page).classList.add('active');
 
 document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));
 
@@ -312,87 +402,167 @@ render();
 
 }
 
-document.getElementById('jobForm').onsubmit=e=>{
+function addRecord(type,record){
 
-e.preventDefault();
+let data=getData(type);
 
-let a=getData('jobs');
+data.unshift(record);
 
-a.unshift({id:Date.now(),name:jobName.value,customer:jobCustomer.value,price:Number(jobPrice.value)||0,date:jobDate.value,status:jobStatus.value});
+saveData(type,data);
 
-saveData('jobs',a);e.target.reset();render();alert('Job saved!');
+render();
 
-};
-
-document.getElementById('customerForm').onsubmit=e=>{
-
-e.preventDefault();
-
-let a=getData('customers');
-
-a.unshift({id:Date.now(),name:customerName.value,phone:customerPhone.value,address:customerAddress.value});
-
-saveData('customers',a);e.target.reset();render();alert('Customer saved!');
-
-};
-
-document.getElementById('expenseForm').onsubmit=e=>{
-
-e.preventDefault();
-
-let a=getData('expenses');
-
-a.unshift({id:Date.now(),name:expenseName.value,amount:Number(expenseAmount.value)||0,date:expenseDate.value});
-
-saveData('expenses',a);e.target.reset();render();alert('Expense saved!');
-
-};
+}
 
 function removeItem(type,id){
 
 if(!confirm('Delete this item?'))return;
 
-saveData(type,getData(type).filter(x=>x.id!==id));render();
+saveData(type,getData(type).filter(x=>x.id!==id));
+
+render();
+
+}
+
+function printDocument(type,id){
+
+const data=getData(type);
+
+const item=data.find(x=>x.id===id);
+
+if(!item)return;
+
+const title=type==='estimates'?'ESTIMATE':'INVOICE';
+
+const details=type==='estimates'
+
+?`<p>Labor: ${money(item.labor)}</p><p>Materials: ${money(item.materials)}</p><p>Additional charges: ${money(item.other)}</p><p>Valid until: ${safe(item.expiry||'Not specified')}</p>`
+
+:`<p>Due date: ${safe(item.due||'Not specified')}</p><p>Payment status: ${safe(item.status)}</p>`;
+
+const win=window.open('','_blank');
+
+if(!win){alert('Allow pop-ups to print this document.');return;}
+
+win.document.write(`<!DOCTYPE html><html><head><title>${title}</title><style>body{font-family:Arial;padding:35px;color:#222}h1{color:#2864c8}hr{margin:25px 0} .total{font-size:24px;font-weight:bold;margin-top:30px}</style></head><body><h1>CrewPilot AI</h1><h2>${title}</h2><p>Document #${item.id}</p><hr><h3>Customer</h3><p>${safe(item.customer)}</p><p>${safe(item.phone||'')}</p><h3>Description</h3><p>${safe(item.description)}</p>${details}<div class="total">Total: ${money(item.total)}</div><hr><p>Thank you for your business.</p><script>window.onload=()=>window.print();<\/script></body></html>`);
+
+win.document.close();
+
+}
+
+$('jobForm').onsubmit=e=>{
+
+e.preventDefault();
+
+addRecord('jobs',{id:Date.now(),name:$('jobName').value,customer:$('jobCustomer').value,price:Number($('jobPrice').value)||0,date:$('jobDate').value,status:$('jobStatus').value});
+
+e.target.reset();alert('Job saved!');
+
+};
+
+$('customerForm').onsubmit=e=>{
+
+e.preventDefault();
+
+addRecord('customers',{id:Date.now(),name:$('customerName').value,phone:$('customerPhone').value,address:$('customerAddress').value});
+
+e.target.reset();alert('Customer saved!');
+
+};
+
+$('expenseForm').onsubmit=e=>{
+
+e.preventDefault();
+
+addRecord('expenses',{id:Date.now(),name:$('expenseName').value,amount:Number($('expenseAmount').value)||0,date:$('expenseDate').value});
+
+e.target.reset();alert('Expense saved!');
+
+};
+
+$('estimateForm').onsubmit=e=>{
+
+e.preventDefault();
+
+const labor=Number($('estLabor').value)||0;
+
+const materials=Number($('estMaterials').value)||0;
+
+const other=Number($('estOther').value)||0;
+
+addRecord('estimates',{id:Date.now(),customer:$('estCustomer').value,phone:$('estPhone').value,description:$('estDescription').value,labor,materials,other,total:labor+materials+other,expiry:$('estExpiry').value});
+
+e.target.reset();alert('Estimate created!');
+
+};
+
+$('invoiceForm').onsubmit=e=>{
+
+e.preventDefault();
+
+addRecord('invoices',{id:Date.now(),customer:$('invCustomer').value,phone:$('invPhone').value,description:$('invDescription').value,total:Number($('invAmount').value)||0,due:$('invDue').value,status:'Unpaid'});
+
+e.target.reset();alert('Invoice created!');
+
+};
+
+function togglePaid(id){
+
+let data=getData('invoices');
+
+data=data.map(x=>x.id===id?{...x,status:x.status==='Paid'?'Unpaid':'Paid'}:x);
+
+saveData('invoices',data);render();
 
 }
 
 function render(){
 
-const jobs=getData('jobs'),customers=getData('customers'),expenses=getData('expenses');
+const jobs=getData('jobs'),customers=getData('customers'),expenses=getData('expenses'),estimates=getData('estimates'),invoices=getData('invoices');
 
-const revenue=jobs.filter(x=>x.status==='Completed').reduce((s,x)=>s+x.price,0);
+const revenue=invoices.filter(x=>x.status==='Paid').reduce((s,x)=>s+x.total,0);
 
 const costs=expenses.reduce((s,x)=>s+x.amount,0);
 
-document.getElementById('revenue').textContent=money(revenue);
+const unpaid=invoices.filter(x=>x.status==='Unpaid').reduce((s,x)=>s+x.total,0);
 
-document.getElementById('jobcount').textContent=jobs.filter(x=>x.status!=='Completed').length;
+$('revenue').textContent=money(revenue);
 
-document.getElementById('customercount').textContent=customers.length;
+$('jobcount').textContent=jobs.filter(x=>x.status!=='Completed').length;
 
-document.getElementById('expenseTotal').textContent=money(costs);
+$('customercount').textContent=customers.length;
 
-document.getElementById('reportRevenue').textContent=money(revenue);
+$('expenseTotal').textContent=money(costs);
 
-document.getElementById('reportExpenses').textContent=money(costs);
+$('unpaidTotal').textContent=money(unpaid);
 
-document.getElementById('profit').textContent=money(revenue-costs);
+$('estimateCount').textContent=estimates.length;
 
-document.getElementById('jobList').innerHTML=jobs.length?jobs.map(x=>`<div class="item"><strong>${safe(x.name)}</strong><div class="muted">${safe(x.customer)} · ${safe(x.date||'No date')}</div><p>${money(x.price)} · <span class="tag">${safe(x.status)}</span></p><button class="secondary" onclick="removeItem('jobs',${x.id})">Delete</button></div>`).join(''):'<p class="muted">No jobs yet.</p>';
+$('reportRevenue').textContent=money(revenue);
 
-document.getElementById('recentJobs').innerHTML=jobs.slice(0,4).map(x=>`<div class="item"><strong>${safe(x.name)}</strong><span class="muted">${safe(x.status)} · ${money(x.price)}</span></div>`).join('')||'No jobs added yet.';
+$('reportExpenses').textContent=money(costs);
 
-document.getElementById('customerList').innerHTML=customers.map(x=>`<div class="item"><strong>${safe(x.name)}</strong><div class="muted">${safe(x.phone)}<br>${safe(x.address)}</div><button class="secondary" onclick="removeItem('customers',${x.id})">Delete</button></div>`).join('')||'<p class="muted">No customers yet.</p>';
+$('profit').textContent=money(revenue-costs);
 
-document.getElementById('expenseList').innerHTML=expenses.map(x=>`<div class="item"><strong>${safe(x.name)} — ${money(x.amount)}</strong><div class="muted">${safe(x.date||'No date')}</div><button class="secondary" onclick="removeItem('expenses',${x.id})">Delete</button></div>`).join('')||'<p class="muted">No expenses yet.</p>';
+$('recentJobs').innerHTML=jobs.slice(0,4).map(x=>`<div class="item"><strong>${safe(x.name)}</strong><span class="muted">${safe(x.status)} · ${money(x.price)}</span></div>`).join('')||'No jobs yet.';
 
-document.getElementById('businessName').value=localStorage.getItem('cp_business')||'';
+$('jobList').innerHTML=jobs.map(x=>`<div class="item"><strong>${safe(x.name)}</strong><div class="muted">${safe(x.customer)} · ${safe(x.date||'No date')}</div><p>${money(x.price)} · <span class="tag">${safe(x.status)}</span></p><button class="secondary" onclick="removeItem('jobs',${x.id})">Delete</button></div>`).join('')||'<p class="muted">No jobs yet.</p>';
+
+$('customerList').innerHTML=customers.map(x=>`<div class="item"><strong>${safe(x.name)}</strong><div class="muted">${safe(x.phone)}<br>${safe(x.address)}</div><button class="secondary" onclick="removeItem('customers',${x.id})">Delete</button></div>`).join('')||'<p class="muted">No customers yet.</p>';
+
+$('expenseList').innerHTML=expenses.map(x=>`<div class="item"><strong>${safe(x.name)} — ${money(x.amount)}</strong><div class="muted">${safe(x.date||'No date')}</div><button class="secondary" onclick="removeItem('expenses',${x.id})">Delete</button></div>`).join('')||'<p class="muted">No expenses yet.</p>';
+
+$('estimateList').innerHTML=estimates.map(x=>`<div class="item"><strong>Estimate #${x.id}</strong><div>${safe(x.customer)} · ${money(x.total)}</div><div class="muted">${safe(x.description)}</div><div class="actions"><button onclick="printDocument('estimates',${x.id})">Print / Save PDF</button><button class="danger" onclick="removeItem('estimates',${x.id})">Delete</button></div></div>`).join('')||'<p class="muted">No estimates created yet.</p>';
+
+$('invoiceList').innerHTML=invoices.map(x=>`<div class="item"><strong>Invoice #${x.id}</strong><div>${safe(x.customer)} · ${money(x.total)}</div><div class="muted">${safe(x.description)}</div><p><span class="tag">${safe(x.status)}</span> · Due: ${safe(x.due||'Not set')}</p><div class="actions"><button onclick="togglePaid(${x.id})">Mark ${x.status==='Paid'?'Unpaid':'Paid'}</button><button class="secondary" onclick="printDocument('invoices',${x.id})">Print / Save PDF</button><button class="danger" onclick="removeItem('invoices',${x.id})">Delete</button></div></div>`).join('')||'<p class="muted">No invoices created yet.</p>';
+
+$('businessName').value=localStorage.getItem('cp_business')||'';
 
 }
 
 function saveBusiness(){
 
-localStorage.setItem('cp_business',document.getElementById('businessName').value);
+localStorage.setItem('cp_business',$('businessName').value);
 
 alert('Business name saved!');
 
@@ -402,15 +572,15 @@ function aiHelp(topic){
 
 const answers={
 
-pricing:'Pricing tip: Calculate labor, materials, travel, overhead, and profit before giving a quote. Compare your price with other local providers.',
+pricing:'Pricing tip: Include labor, materials, travel, overhead, and profit before sending a quote. Make sure the price covers your costs.',
 
 marketing:'Marketing tip: Post before-and-after photos, ask satisfied customers for reviews, and make it easy for people to request a quote.',
 
-organization:'Organization tip: Record every job, confirm the schedule with customers, track expenses, and follow up after completing work.'
+organization:'Organization tip: Record every job, confirm schedules with customers, track expenses, and follow up after each completed job.'
 
 };
 
-document.getElementById('aiAnswer').textContent=answers[topic];
+$('aiAnswer').textContent=answers[topic];
 
 }
 
